@@ -2,6 +2,13 @@
   "dns": {
     "queryStrategy": "UseIPv4",
     "servers": [
+      {
+        "address": "https+local://1.1.1.1/dns-query",
+        "domains": [
+          "full:aws1.ir-learn.com"
+        ],
+        "skipFallback": true
+      },
       "https://1.1.1.1/dns-query",
       "https://8.8.8.8/dns-query",
       "https://9.9.9.9/dns-query"
@@ -36,26 +43,39 @@
   },
   "outbounds": [
     {
-      "protocol": "shadowsocks",
+      "protocol": "vless",
       "settings": {
-        "address": "168.222.66.9",
-        "method": "aes-256-gcm",
-        "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-        "port": 19999
+        "vnext": [
+          {
+            "address": "aws1.ir-learn.com",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "",
+                "id": "cf140a83-9a10-4ab8-bfd4-9742b9a449e4"
+              }
+            ]
+          }
+        ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "none",
+        "network": "ws",
+        "security": "tls",
         "sockopt": {
           "domainStrategy": "ForceIPv4"
         },
-        "tcpSettings": {
-          "header": {
-            "type": "none"
-          }
-        },
         "tlsSettings": {
-          "allowInsecure": false
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ],
+          "fingerprint": "chrome",
+          "serverName": "aws1.ir-learn.com"
+        },
+        "wsSettings": {
+          "host": "",
+          "path": "/Cpanel/Api/Logs/key=65sef1es23f4ef1s6ef4se3f1se5f4s569663639526"
         }
       },
       "tag": "proxy"
@@ -85,7 +105,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "🇹🇷 Türkiye",
+  "remarks": "🇩🇪 Germany",
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
